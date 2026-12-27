@@ -45,12 +45,30 @@ detect_language() {
         *) LANG_CODE=en ;;
     esac
     case "$LANG_CODE" in
-        en) RESET_LABEL=', R = reset' ;;
-        fr) RESET_LABEL=', R = réinitialiser' ;;
-        it) RESET_LABEL=', R = reset' ;;
-        de) RESET_LABEL=', R = zurücksetzen' ;;
-        es) RESET_LABEL=', R = restablecer' ;;
-        pt) RESET_LABEL=', R = redefinir' ;;
+        en)
+            RESET_LENGTH_LABEL=", R = reset to $DEFAULT_LENGTH"
+            RESET_SPECIAL_LABEL=', R = reset to '"$DEFAULT_SPECIAL"
+            ;;
+        fr)
+            RESET_LENGTH_LABEL=", R = réinitialiser à $DEFAULT_LENGTH"
+            RESET_SPECIAL_LABEL=', R = réinitialiser à '"$DEFAULT_SPECIAL"
+            ;;
+        it)
+            RESET_LENGTH_LABEL=", R = reset a $DEFAULT_LENGTH"
+            RESET_SPECIAL_LABEL=', R = reset a '"$DEFAULT_SPECIAL"
+            ;;
+        de)
+            RESET_LENGTH_LABEL=", R = auf $DEFAULT_LENGTH zurücksetzen"
+            RESET_SPECIAL_LABEL=', R = auf '"$DEFAULT_SPECIAL"' zurücksetzen'
+            ;;
+        es)
+            RESET_LENGTH_LABEL=", R = restablecer a $DEFAULT_LENGTH"
+            RESET_SPECIAL_LABEL=', R = restablecer a '"$DEFAULT_SPECIAL"
+            ;;
+        pt)
+            RESET_LENGTH_LABEL=", R = redefinir para $DEFAULT_LENGTH"
+            RESET_SPECIAL_LABEL=', R = redefinir para '"$DEFAULT_SPECIAL"
+            ;;
     esac
 }
 
@@ -216,10 +234,10 @@ while true; do
     reset_length=
     reset_special=
     if [ "$length" != "$DEFAULT_LENGTH" ]; then
-        reset_length=$RESET_LABEL
+        reset_length=$RESET_LENGTH_LABEL
     fi
     if [ "$special" != "$DEFAULT_SPECIAL" ]; then
-        reset_special=$RESET_LABEL
+        reset_special=$RESET_SPECIAL_LABEL
     fi
     clear
     printf '%b\n' "${CYAN}==========================================${RESET}"

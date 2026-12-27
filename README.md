@@ -46,7 +46,7 @@ The script asks:
 
 On subsequent generations, the script asks whether to reuse the previous length and special characters. Enter accepts the reuse; `N` opens modification of the value.
 
-For length and special-character questions, `R` is offered only when the current value differs from the original default. It restores the original program defaults: 16 characters and `+/*-=$@!?~#|`.
+For length and special-character questions, `R` is offered only when the current value differs from the original default. The reset label shows the target value (for example, `16` for length); reset restores the original program defaults: 16 characters and `+/*-=$@!?~#|`.
 
 ## Copying the password
 
