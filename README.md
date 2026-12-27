@@ -11,6 +11,8 @@ Simple, fast, and based on the KISS principle.
 - Automatic clipboard copying when a clipboard tool is available
 - Sober terminal colors and status messages
 - Generate another password and reuse previous settings
+- Multilingual interface with automatic locale detection
+- Conditional reset to original defaults with target values shown
 - Cryptographically secure randomness from `/dev/urandom`
 - 100% offline
 
@@ -64,3 +66,7 @@ Otherwise, select the password with the mouse and use:
 - `head` and `tr` (standard Linux tools)
 - `/dev/urandom`
 - For automatic copying: `wl-clipboard` on Wayland, or `xclip`/`xsel` on X11
+
+## Development
+
+This project was developed with assistance from **Mistral Code**.
