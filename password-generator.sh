@@ -209,6 +209,12 @@ t() {
     printf '%s' "$format"
 }
 
+prompt() {
+    local key=$1
+    shift
+    printf '%b' "${BOLD}$(t "$key" "$@")${RESET}"
+}
+
 detect_language
 load_translations
 
@@ -246,20 +252,20 @@ while true; do
     printf '\n'
 
     if [ "$has_previous" = true ]; then
-        read -p "$(t reuse_length "$length" "$reset_length")" reuse_length
+        read -p "$(prompt reuse_length "$length" "$reset_length")" reuse_length
         if [[ "$reuse_length" =~ ^[rR]$ ]] && [ "$length" != "$DEFAULT_LENGTH" ]; then
             length=$DEFAULT_LENGTH
         elif [[ "$reuse_length" =~ ^[nN]$ ]]; then
-            read -p "$(t new_length_previous "$length")" new_length
+            read -p "$(prompt new_length_previous "$length")" new_length
             length=${new_length:-$length}
         fi
     else
         printf '%b\n' "${BOLD}$(t default_length "$DEFAULT_LENGTH")${RESET}"
-        read -p "$(t use_default_length "$reset_length")" use_default
+        read -p "$(prompt use_default_length "$reset_length")" use_default
         if [[ "$use_default" =~ ^[rR]$ ]] && [ "$length" != "$DEFAULT_LENGTH" ]; then
             length=$DEFAULT_LENGTH
         elif [[ "$use_default" =~ ^[nN]$ ]]; then
-            read -p "$(t new_length)" length
+            read -p "$(prompt new_length)" length
         else
             length=$DEFAULT_LENGTH
         fi
@@ -272,19 +278,19 @@ while true; do
 
     printf '\n'
     if [ "$has_previous" = true ]; then
-        read -p "$(t reuse_special "$special" "$reset_special")" reuse_special
+        read -p "$(prompt reuse_special "$special" "$reset_special")" reuse_special
         if [[ "$reuse_special" =~ ^[rR]$ ]] && [ "$special" != "$DEFAULT_SPECIAL" ]; then
             special=$DEFAULT_SPECIAL
         elif [[ "$reuse_special" =~ ^[nN]$ ]]; then
-            read -e -i "$special" -p "$(t new_special)" special
+            read -e -i "$special" -p "$(prompt new_special)" special
         fi
     else
         printf '%b\n' "${BOLD}$(t default_special "$DEFAULT_SPECIAL")${RESET}"
-        read -p "$(t use_default_special "$reset_special")" use_default_special
+        read -p "$(prompt use_default_special "$reset_special")" use_default_special
         if [[ "$use_default_special" =~ ^[rR]$ ]] && [ "$special" != "$DEFAULT_SPECIAL" ]; then
             special=$DEFAULT_SPECIAL
         elif [[ "$use_default_special" =~ ^[nN]$ ]]; then
-            read -e -i "$special" -p "$(t special_field)" special
+            read -e -i "$special" -p "$(prompt special_field)" special
         else
             special=$DEFAULT_SPECIAL
         fi
@@ -320,7 +326,7 @@ while true; do
         printf '%b\n' "${ORANGE}$(t copy_manual)${RESET}"
     fi
     printf '\n'
-    read -p "$(t another)" another
+    read -p "$(prompt another)" another
 
     if [[ ! "$another" =~ ^[nN]$ ]]; then
         has_previous=true
@@ -330,4 +336,4 @@ while true; do
     break
 done
 
-read -p "$(t close_terminal)"
+read -p "$(prompt close_terminal)"
