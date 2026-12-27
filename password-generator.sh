@@ -64,3 +64,6 @@ echo ""
 echo "Pour copier : sélectionnez le mot de passe à la souris,"
 echo "puis faites Ctrl+Shift+C (ou Cmd+C sur macOS)."
 echo ""
+
+# Garder le terminal ouvert quand lancé depuis un raccourci du menu
+read -p "Appuyez sur Entrée pour fermer ce terminal..."
