@@ -31,6 +31,161 @@ else
     RED=''
 fi
 
+declare -A STRINGS=()
+
+detect_language() {
+    local locale=${LANGUAGE:-${LC_ALL:-${LC_MESSAGES:-${LANG:-en}}}}
+    locale=${locale%%:*}
+    locale=${locale%%.*}
+    locale=${locale%%@*}
+    locale=${locale%%_*}
+    locale=${locale,,}
+    case "$locale" in
+        en|fr|it|de|es|pt) LANG_CODE=$locale ;;
+        *) LANG_CODE=en ;;
+    esac
+}
+
+load_translations() {
+    STRINGS=(
+        [title]='Offline password generator'
+        [default_length]='Default length: %s'
+        [use_default_length]='Use the default length? (y/Enter = yes, N = modify): '
+        [new_length]='New length (number): '
+        [reuse_length]='Use the same length (%s)? (y/Enter = yes, N = modify): '
+        [new_length_previous]='New length [previous: %s]: '
+        [error_length]='Error: password length must be a positive integer.'
+        [default_special]='Default special characters: %s'
+        [use_default_special]='Use the default special characters? (y/Enter = yes, N = modify): '
+        [special_field]='Special characters (Enter to keep): '
+        [reuse_special]='Use the same special characters (%s)? (y/Enter = yes, N = modify): '
+        [new_special]='New special characters (Enter to keep): '
+        [generated]='Password generated:'
+        [copied]='Password copied to the clipboard.'
+        [copy_unavailable]='Automatic copy unavailable: select the password'
+        [copy_manual]='then press Ctrl+Shift+C (or Cmd+C on macOS).'
+        [another]='Generate another password? (y/Enter = yes, N = no): '
+        [close_terminal]='Press Enter to close this terminal...'
+    )
+
+    case "$LANG_CODE" in
+        fr)
+            STRINGS[title]='Générateur de mot de passe hors ligne'
+            STRINGS[default_length]='Longueur par défaut : %s'
+            STRINGS[use_default_length]='Utiliser la longueur par défaut ? (o/Entrée = oui, N = modifier) : '
+            STRINGS[new_length]='Nouvelle longueur (nombre) : '
+            STRINGS[reuse_length]='Utiliser la même longueur (%s) ? (o/Entrée = oui, N = modifier) : '
+            STRINGS[new_length_previous]='Nouvelle longueur [précédente : %s] : '
+            STRINGS[error_length]='Erreur : la longueur doit être un entier positif.'
+            STRINGS[default_special]='Caractères spéciaux par défaut : %s'
+            STRINGS[use_default_special]='Utiliser les caractères spéciaux par défaut ? (o/Entrée = oui, N = modifier) : '
+            STRINGS[special_field]='Caractères spéciaux (Entrée pour conserver) : '
+            STRINGS[reuse_special]='Utiliser les mêmes caractères spéciaux (%s) ? (o/Entrée = oui, N = modifier) : '
+            STRINGS[new_special]='Nouveaux caractères spéciaux (Entrée pour conserver) : '
+            STRINGS[generated]='Mot de passe généré :'
+            STRINGS[copied]='Mot de passe copié dans le presse-papiers.'
+            STRINGS[copy_unavailable]='Copie automatique indisponible : sélectionnez le mot de passe'
+            STRINGS[copy_manual]='puis faites Ctrl+Shift+C (ou Cmd+C sur macOS).'
+            STRINGS[another]='Générer un autre mot de passe ? (o/Entrée = oui, n = non) : '
+            STRINGS[close_terminal]='Appuyez sur Entrée pour fermer ce terminal...'
+            ;;
+        it)
+            STRINGS[title]='Generatore di password offline'
+            STRINGS[default_length]='Lunghezza predefinita: %s'
+            STRINGS[use_default_length]='Usare la lunghezza predefinita? (s/Invio = sì, N = modifica): '
+            STRINGS[new_length]='Nuova lunghezza (numero): '
+            STRINGS[reuse_length]='Usare la stessa lunghezza (%s)? (s/Invio = sì, N = modifica): '
+            STRINGS[new_length_previous]='Nuova lunghezza [precedente: %s]: '
+            STRINGS[error_length]='Errore: la lunghezza della password deve essere un numero intero positivo.'
+            STRINGS[default_special]='Caratteri speciali predefiniti: %s'
+            STRINGS[use_default_special]='Usare i caratteri speciali predefiniti? (s/Invio = sì, N = modifica): '
+            STRINGS[special_field]='Caratteri speciali (Invio per mantenere): '
+            STRINGS[reuse_special]='Usare gli stessi caratteri speciali (%s)? (s/Invio = sì, N = modifica): '
+            STRINGS[new_special]='Nuovi caratteri speciali (Invio per mantenere): '
+            STRINGS[generated]='Password generata:'
+            STRINGS[copied]='Password copiata negli appunti.'
+            STRINGS[copy_unavailable]='Copia automatica non disponibile: selezionare la password'
+            STRINGS[copy_manual]='premere poi Ctrl+Shift+C (o Cmd+C su macOS).'
+            STRINGS[another]="Generare un'altra password? (s/Invio = sì, N = no): "
+            STRINGS[close_terminal]='Premere Invio per chiudere questo terminale...'
+            ;;
+        de)
+            STRINGS[title]='Offline-Passwortgenerator'
+            STRINGS[default_length]='Standardlänge: %s'
+            STRINGS[use_default_length]='Standardlänge verwenden? (j/Eingabe = ja, N = ändern): '
+            STRINGS[new_length]='Neue Länge (Zahl): '
+            STRINGS[reuse_length]='Dieselbe Länge verwenden (%s)? (j/Eingabe = ja, N = ändern): '
+            STRINGS[new_length_previous]='Neue Länge [bisherige: %s]: '
+            STRINGS[error_length]='Fehler: Die Passwortlänge muss eine positive ganze Zahl sein.'
+            STRINGS[default_special]='Standard-Sonderzeichen: %s'
+            STRINGS[use_default_special]='Standard-Sonderzeichen verwenden? (j/Eingabe = ja, N = ändern): '
+            STRINGS[special_field]='Sonderzeichen (Eingabe zum Behalten): '
+            STRINGS[reuse_special]='Dieselben Sonderzeichen verwenden (%s)? (j/Eingabe = ja, N = ändern): '
+            STRINGS[new_special]='Neue Sonderzeichen (Eingabe zum Behalten): '
+            STRINGS[generated]='Passwort generiert:'
+            STRINGS[copied]='Passwort in die Zwischenablage kopiert.'
+            STRINGS[copy_unavailable]='Automatische Kopie nicht verfügbar: Passwort auswählen'
+            STRINGS[copy_manual]='dann Strg+Umschalt+C drücken (oder Cmd+C auf macOS).'
+            STRINGS[another]='Noch ein Passwort generieren? (j/Eingabe = ja, N = nein): '
+            STRINGS[close_terminal]='Eingabe drücken, um dieses Terminal zu schließen...'
+            ;;
+        es)
+            STRINGS[title]='Generador de contraseñas sin conexión'
+            STRINGS[default_length]='Longitud predeterminada: %s'
+            STRINGS[use_default_length]='¿Usar la longitud predeterminada? (s/Intro = sí, N = modificar): '
+            STRINGS[new_length]='Nueva longitud (número): '
+            STRINGS[reuse_length]='¿Usar la misma longitud (%s)? (s/Intro = sí, N = modificar): '
+            STRINGS[new_length_previous]='Nueva longitud [anterior: %s]: '
+            STRINGS[error_length]='Error: la longitud de la contraseña debe ser un número entero positivo.'
+            STRINGS[default_special]='Caracteres especiales predeterminados: %s'
+            STRINGS[use_default_special]='¿Usar los caracteres especiales predeterminados? (s/Intro = sí, N = modificar): '
+            STRINGS[special_field]='Caracteres especiales (Intro para mantener): '
+            STRINGS[reuse_special]='¿Usar los mismos caracteres especiales (%s)? (s/Intro = sí, N = modificar): '
+            STRINGS[new_special]='Nuevos caracteres especiales (Intro para mantener): '
+            STRINGS[generated]='Contraseña generada:'
+            STRINGS[copied]='Contraseña copiada al portapapeles.'
+            STRINGS[copy_unavailable]='Copia automática no disponible: seleccione la contraseña'
+            STRINGS[copy_manual]='luego pulse Ctrl+Mayús+C (o Cmd+C en macOS).'
+            STRINGS[another]='¿Generar otra contraseña? (s/Intro = sí, N = no): '
+            STRINGS[close_terminal]='Pulse Intro para cerrar esta terminal...'
+            ;;
+        pt)
+            STRINGS[title]='Gerador de senhas offline'
+            STRINGS[default_length]='Comprimento padrão: %s'
+            STRINGS[use_default_length]='Usar o comprimento padrão? (s/Enter = sim, N = modificar): '
+            STRINGS[new_length]='Novo comprimento (número): '
+            STRINGS[reuse_length]='Usar o mesmo comprimento (%s)? (s/Enter = sim, N = modificar): '
+            STRINGS[new_length_previous]='Novo comprimento [anterior: %s]: '
+            STRINGS[error_length]='Erro: o comprimento da senha deve ser um número inteiro positivo.'
+            STRINGS[default_special]='Caracteres especiais padrão: %s'
+            STRINGS[use_default_special]='Usar os caracteres especiais padrão? (s/Enter = sim, N = modificar): '
+            STRINGS[special_field]='Caracteres especiais (Enter para manter): '
+            STRINGS[reuse_special]='Usar os mesmos caracteres especiais (%s)? (s/Enter = sim, N = modificar): '
+            STRINGS[new_special]='Novos caracteres especiais (Enter para manter): '
+            STRINGS[generated]='Senha gerada:'
+            STRINGS[copied]='Senha copiada para a área de transferência.'
+            STRINGS[copy_unavailable]='Cópia automática indisponível: selecione a senha'
+            STRINGS[copy_manual]='depois pressione Ctrl+Shift+C (ou Cmd+C no macOS).'
+            STRINGS[another]='Gerar outra senha? (s/Enter = sim, N = não): '
+            STRINGS[close_terminal]='Pressione Enter para fechar este terminal...'
+            ;;
+    esac
+}
+
+t() {
+    local key=$1
+    shift
+    local format=${STRINGS[$key]:-}
+    if [ -z "$format" ]; then
+        format=$key
+    fi
+    printf -v format "$format" "$@"
+    printf '%s' "$format"
+}
+
+detect_language
+load_translations
+
 copy_password() {
     if [ "${XDG_SESSION_TYPE:-}" = "wayland" ] && command -v wl-copy >/dev/null 2>&1; then
         printf '%s' "$password" | wl-copy
@@ -49,61 +204,55 @@ special=$DEFAULT_SPECIAL
 has_previous=false
 
 while true; do
-    # --- Interface ---
     clear
     printf '%b\n' "${CYAN}==========================================${RESET}"
-    printf '%b\n' "${CYAN}${BOLD}   Générateur de mot de passe hors ligne ${RESET}"
+    printf '%b\n' "${CYAN}${BOLD}   $(t title)${RESET}"
     printf '%b\n' "${CYAN}==========================================${RESET}"
     printf '\n'
 
-    # --- Longueur ---
     if [ "$has_previous" = true ]; then
-        read -p "Utiliser la même longueur (${length}) ? (o/Entrée = oui, N = modifier) : " reuse_length
+        read -p "$(t reuse_length "$length")" reuse_length
         if [[ "$reuse_length" =~ ^[nN]$ ]]; then
-            read -p "Nouvelle longueur [précédente : ${length}] : " new_length
+            read -p "$(t new_length_previous "$length")" new_length
             length=${new_length:-$length}
         fi
     else
-        printf '%b\n' "${BOLD}Longueur par défaut : ${DEFAULT_LENGTH}${RESET}"
-        read -p "Utiliser la longueur par défaut ? (o/Entrée = oui, N = modifier) : " use_default
+        printf '%b\n' "${BOLD}$(t default_length "$DEFAULT_LENGTH")${RESET}"
+        read -p "$(t use_default_length)" use_default
         if [[ "$use_default" =~ ^[nN]$ ]]; then
-            read -p "Nouvelle longueur (nombre) : " length
+            read -p "$(t new_length)" length
         else
             length=$DEFAULT_LENGTH
         fi
     fi
 
     if ! [[ "$length" =~ ^[1-9][0-9]*$ ]]; then
-        printf '%b\n' "${RED}Erreur : la longueur doit être un entier positif.${RESET}"
+        printf '%b\n' "${RED}$(t error_length)${RESET}"
         exit 1
     fi
 
-    # --- Caractères spéciaux ---
     printf '\n'
     if [ "$has_previous" = true ]; then
-        read -p "Utiliser les mêmes caractères spéciaux (${special}) ? (o/Entrée = oui, N = modifier) : " reuse_special
+        read -p "$(t reuse_special "$special")" reuse_special
         if [[ "$reuse_special" =~ ^[nN]$ ]]; then
-            read -e -i "$special" -p "Nouveaux caractères spéciaux (Entrée pour conserver) : " special
+            read -e -i "$special" -p "$(t new_special)" special
         fi
     else
-        printf '%b\n' "${BOLD}Caractères spéciaux par défaut : ${DEFAULT_SPECIAL}${RESET}"
-        read -p "Utiliser les caractères spéciaux par défaut ? (o/Entrée = oui, N = modifier) : " use_default_special
+        printf '%b\n' "${BOLD}$(t default_special "$DEFAULT_SPECIAL")${RESET}"
+        read -p "$(t use_default_special)" use_default_special
         if [[ "$use_default_special" =~ ^[nN]$ ]]; then
-            read -e -i "$special" -p "Caractères spéciaux (Entrée pour conserver) : " special
+            read -e -i "$special" -p "$(t special_field)" special
         else
             special=$DEFAULT_SPECIAL
         fi
     fi
 
-    # --- Construction du charset ---
     charset="${LOWERCASE}${UPPERCASE}${DIGITS}${special}"
     tr_charset=$(printf '%s' "$charset" | tr -d '-')
     if [[ "$charset" == *-* ]]; then
         tr_charset="${tr_charset}-"
     fi
 
-    # --- Génération ---
-    # /dev/urandom pour l'aléatoire cryptographiquement sûr
     password=
     while [ "${#password}" -lt "$length" ]; do
         chunk=$(head -c 4096 /dev/urandom | tr -dc "$tr_charset")
@@ -111,11 +260,10 @@ while true; do
     done
     password=${password:0:$length}
 
-    # --- Affichage ---
     trap '' INT
     printf '\n'
     printf '%b\n' "${CYAN}==========================================${RESET}"
-    printf '%b\n' "${GREEN}${BOLD}         Mot de passe généré :${RESET}"
+    printf '%b\n' "${GREEN}${BOLD}         $(t generated)${RESET}"
     printf '%b\n' "${CYAN}==========================================${RESET}"
     printf '\n'
     printf '%b  %s%b\n' "$BOLD" "$password" "$RESET"
@@ -123,13 +271,13 @@ while true; do
     printf '%b\n' "${CYAN}==========================================${RESET}"
     printf '\n'
     if copy_password; then
-        printf '%b\n' "${GREEN}Mot de passe copié dans le presse-papiers.${RESET}"
+        printf '%b\n' "${GREEN}$(t copied)${RESET}"
     else
-        printf '%b\n' "${ORANGE}Copie automatique indisponible : sélectionnez le mot de passe${RESET}"
-        printf '%b\n' "${ORANGE}puis faites Ctrl+Shift+C (ou Cmd+C sur macOS).${RESET}"
+        printf '%b\n' "${ORANGE}$(t copy_unavailable)${RESET}"
+        printf '%b\n' "${ORANGE}$(t copy_manual)${RESET}"
     fi
     printf '\n'
-    read -p "Générer un autre mot de passe ? (o/Entrée = oui, n = non) : " another
+    read -p "$(t another)" another
 
     if [[ ! "$another" =~ ^[nN]$ ]]; then
         has_previous=true
@@ -139,5 +287,4 @@ while true; do
     break
 done
 
-# Garder le terminal ouvert quand lancé depuis un raccourci du menu
-read -p "Appuyez sur Entrée pour fermer ce terminal..."
+read -p "$(t close_terminal)"
