@@ -64,7 +64,7 @@ while true; do
             length=${new_length:-$length}
         fi
     else
-        read -p "Longueur du mot de passe [défaut: ${DEFAULT_LENGTH}]: " length
+        read -p "Longueur du mot de passe [nombre ou Entrée = ${DEFAULT_LENGTH}]: " length
         length=${length:-$DEFAULT_LENGTH}
     fi
 
@@ -82,7 +82,7 @@ while true; do
         fi
     else
         printf '%b\n' "${BOLD}Caractères spéciaux par défaut : ${DEFAULT_SPECIAL}${RESET}"
-        read -p "Modifier les caractères spéciaux ? (o/N): " modify
+        read -p "Modifier les caractères spéciaux ? (o = oui, Entrée/N = non): " modify
         if [[ "$modify" =~ ^[oO]$ ]]; then
             read -e -i "$special" -p "Caractères spéciaux (Entrée pour conserver) : " special
         else
