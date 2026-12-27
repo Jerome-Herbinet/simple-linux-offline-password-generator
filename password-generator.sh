@@ -51,6 +51,20 @@ charset="${LOWERCASE}${UPPERCASE}${DIGITS}${special_tr}"
 # /dev/urandom pour l'aléatoire cryptographiquement sûr
 password=$(head -c 4096 /dev/urandom | tr -dc "$charset" | head -c "$length")
 
+copy_password() {
+    if [ "${XDG_SESSION_TYPE:-}" = "wayland" ] && command -v wl-copy >/dev/null 2>&1; then
+        printf '%s' "$password" | wl-copy
+    elif command -v xclip >/dev/null 2>&1; then
+        printf '%s' "$password" | xclip -selection clipboard
+    elif command -v xsel >/dev/null 2>&1; then
+        printf '%s' "$password" | xsel --clipboard --input
+    elif command -v wl-copy >/dev/null 2>&1; then
+        printf '%s' "$password" | wl-copy
+    else
+        return 1
+    fi
+}
+
 # --- Affichage ---
 echo ""
 echo "=========================================="
@@ -61,8 +75,12 @@ echo "  ${password}"
 echo ""
 echo "=========================================="
 echo ""
-echo "Pour copier : sélectionnez le mot de passe à la souris,"
-echo "puis faites Ctrl+Shift+C (ou Cmd+C sur macOS)."
+if copy_password; then
+    echo "Mot de passe copié dans le presse-papiers."
+else
+    echo "Copie automatique indisponible : sélectionnez le mot de passe"
+    echo "puis faites Ctrl+Shift+C (ou Cmd+C sur macOS)."
+fi
 echo ""
 
 # Garder le terminal ouvert quand lancé depuis un raccourci du menu

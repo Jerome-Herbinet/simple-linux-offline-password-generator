@@ -24,7 +24,11 @@ Le script vous demandera :
 
 ## Copier le mot de passe
 
-Après génération, sélectionnez le mot de passe à la souris puis :
+Le script copie automatiquement le mot de passe si un outil de presse-papiers est disponible :
+- **Wayland** (`XDG_SESSION_TYPE=wayland`) : `wl-copy`
+- **X11** (`XDG_SESSION_TYPE=x11`) : `xclip` ou `xsel`
+
+Sinon, sélectionnez le mot de passe à la souris puis :
 - **Linux** : `Ctrl+Shift+C`
 - **macOS** : `Cmd+C`
 
@@ -33,3 +37,4 @@ Après génération, sélectionnez le mot de passe à la souris puis :
 - Bash
 - `head`, `tr` (outils standards Linux)
 - `/dev/urandom`
+- Pour la copie automatique : `wl-clipboard` sous Wayland, ou `xclip`/`xsel` sous X11
