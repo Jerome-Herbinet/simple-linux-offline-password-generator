@@ -86,3 +86,9 @@ Otherwise, select the password with the mouse and use:
 ## Development
 
 This project was developed with assistance from **Mistral Code**.
+
+## License
+
+This project is licensed under the **GNU General Public License v3.0 or later** (`GPL-3.0-or-later`). See [LICENSE](LICENSE).
+
+The optional clipboard programs (`wl-copy`, `xclip`, and `xsel`) are external tools invoked by the script. They are not bundled with or linked to this project and remain under their own licenses.
