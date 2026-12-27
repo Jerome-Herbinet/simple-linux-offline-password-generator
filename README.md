@@ -1,46 +1,64 @@
 # simple-offline-password-generator
 
-Générateur de mot de passe hors ligne pour Linux, écrit en Bash.
-Simple, rapide, et respecte la méthode KISS.
+Offline password generator for Linux, written in Bash.
+Simple, fast, and based on the KISS principle.
 
-## Fonctionnalités
+## Features
 
-- Longueur configurable (16 caractères par défaut)
-- Alphabet complet : minuscules, majuscules, chiffres (0-9)
-- Caractères spéciaux configurables avec champ prérempli (défaut : `+/*-=$@!?~#|`)
-- Couleurs sobres et messages de statut
-- Génération d'un autre mot de passe à la demande
-- Réutilisation rapide de la longueur et des caractères spéciaux aux générations suivantes
-- Aléa cryptographiquement sûr (`/dev/urandom`)
-- 100 % hors ligne
+- Configurable password length (16 characters by default)
+- Lowercase, uppercase, digits, and configurable special characters
+- Prefilled, editable special-character field
+- Automatic clipboard copying when a clipboard tool is available
+- Sober terminal colors and status messages
+- Generate another password and reuse previous settings
+- Cryptographically secure randomness from `/dev/urandom`
+- 100% offline
 
-## Utilisation
+## Languages
+
+The interface defaults to English and detects the system locale through `LANGUAGE`, `LC_ALL`, `LC_MESSAGES`, or `LANG`.
+
+Supported languages:
+- English (`en`)
+- French (`fr`)
+- Italian (`it`)
+- German (`de`)
+- Spanish (`es`)
+- Portuguese (`pt`)
+
+If the locale is missing or unsupported, the interface falls back to English. You can override detection for a single run, for example:
+
+```bash
+LANGUAGE=fr ./password-generator.sh
+```
+
+## Usage
 
 ```bash
 chmod +x password-generator.sh
 ./password-generator.sh
 ```
 
-Le script vous demandera :
-1. Longueur par défaut : 16 — `o` ou Entrée pour la conserver, `N` pour modifier la longueur
-2. Utiliser les caractères spéciaux par défaut ? (`o` ou Entrée = oui, `N` = modifier) ; si `N`, le champ prérempli avec `+/*-=$@!?~#|` est modifiable avant validation
-3. Si vous souhaitez générer un autre mot de passe (`o` ou Entrée = oui, `n` = non)
+The script asks:
+1. Whether to use the default length of 16. The language-specific yes key or Enter keeps it; `N` requests a new length.
+2. Whether to use the default special characters. The language-specific yes key or Enter keeps them; `N` opens the prefilled, editable field.
+3. Whether to generate another password. The language-specific yes key or Enter accepts; `N` stops.
 
-Aux générations suivantes, les confirmations **`(o/Entrée = oui, N = modifier)`** permettent de réutiliser la longueur et les caractères spéciaux du mot de passe précédent. Répondez `N` pour modifier la valeur.
+On subsequent generations, the script asks whether to reuse the previous length and special characters. Enter accepts the reuse; `N` opens modification of the value.
 
-## Copier le mot de passe
+## Copying the password
 
-Le script copie automatiquement le mot de passe si un outil de presse-papiers est disponible :
-- **Wayland** (`XDG_SESSION_TYPE=wayland`) : `wl-copy`
-- **X11** (`XDG_SESSION_TYPE=x11`) : `xclip` ou `xsel`
+The script copies the password automatically when a clipboard tool is available:
+- **Wayland** (`XDG_SESSION_TYPE=wayland`): `wl-copy`
+- **X11** (`XDG_SESSION_TYPE=x11`): `xclip` or `xsel`
 
-Sinon, sélectionnez le mot de passe à la souris puis :
-- **Linux** : `Ctrl+Shift+C`
-- **macOS** : `Cmd+C`
+Otherwise, select the password with the mouse and use:
+- **Linux**: `Ctrl+Shift+C`
+- **macOS**: `Cmd+C`
 
-## Prérequis
+## Prerequisites
 
 - Bash
-- `head`, `tr` (outils standards Linux)
+- `head` and `tr` (standard Linux tools)
 - `/dev/urandom`
-- Pour la copie automatique : `wl-clipboard` sous Wayland, ou `xclip`/`xsel` sous X11
+- For automatic copying: `wl-clipboard` on Wayland, or `xclip`/`xsel` on X11
