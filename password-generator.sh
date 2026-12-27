@@ -12,44 +12,24 @@ LOWERCASE='abcdefghijklmnopqrstuvwxyz'
 UPPERCASE='ABCDEFGHIJKLMNOPQRSTUVWXYZ'
 DIGITS='0123456789'
 DEFAULT_SPECIAL='+/*-=$@!?~#|'
-DEFAULT_LENGTH=50
+DEFAULT_LENGTH=16
 
-# --- Interface ---
-clear
-echo "=========================================="
-echo "   Générateur de mot de passe hors ligne "
-echo "=========================================="
-echo ""
-
-# --- Longueur ---
-read -p "Longueur du mot de passe [défaut: ${DEFAULT_LENGTH}]: " length
-length=${length:-$DEFAULT_LENGTH}
-
-if ! [[ "$length" =~ ^[1-9][0-9]*$ ]]; then
-    echo "Erreur : la longueur doit être un entier positif."
-    exit 1
-fi
-
-# --- Caractères spéciaux ---
-echo ""
-echo "Caractères spéciaux par défaut : ${DEFAULT_SPECIAL}"
-read -p "Modifier les caractères spéciaux ? (o/N): " modify
-
-if [[ "$modify" =~ ^[oO]$ ]]; then
-    read -p "Entrez les caractères spéciaux à utiliser : " special
+# --- Couleurs ---
+if [ -t 1 ] && [ -z "${NO_COLOR:-}" ]; then
+    RESET='\033[0m'
+    BOLD='\033[1m'
+    CYAN='\033[0;36m'
+    GREEN='\033[0;32m'
+    ORANGE='\033[0;33m'
+    RED='\033[0;31m'
 else
-    special=$DEFAULT_SPECIAL
+    RESET=''
+    BOLD=''
+    CYAN=''
+    GREEN=''
+    ORANGE=''
+    RED=''
 fi
-
-# --- Construction du charset ---
-# On place '-' à la fin pour éviter l'interprétation comme range par tr
-special_tr=$(printf '%s' "$special" | tr -d '-')
-special_tr="${special_tr}-"
-charset="${LOWERCASE}${UPPERCASE}${DIGITS}${special_tr}"
-
-# --- Génération ---
-# /dev/urandom pour l'aléatoire cryptographiquement sûr
-password=$(head -c 4096 /dev/urandom | tr -dc "$charset" | head -c "$length")
 
 copy_password() {
     if [ "${XDG_SESSION_TYPE:-}" = "wayland" ] && command -v wl-copy >/dev/null 2>&1; then
@@ -65,24 +45,78 @@ copy_password() {
     fi
 }
 
-# --- Affichage ---
-echo ""
-echo "=========================================="
-echo "         Mot de passe généré :"
-echo "=========================================="
-echo ""
-echo "  ${password}"
-echo ""
-echo "=========================================="
-echo ""
-if copy_password; then
-    echo "Mot de passe copié dans le presse-papiers."
-else
-    echo "Copie automatique indisponible : sélectionnez le mot de passe"
-    echo "puis faites Ctrl+Shift+C (ou Cmd+C sur macOS)."
-fi
-echo ""
+special=$DEFAULT_SPECIAL
+
+while true; do
+    # --- Interface ---
+    clear
+    printf '%b\n' "${CYAN}==========================================${RESET}"
+    printf '%b\n' "${CYAN}${BOLD}   Générateur de mot de passe hors ligne ${RESET}"
+    printf '%b\n' "${CYAN}==========================================${RESET}"
+    printf '\n'
+
+    # --- Longueur ---
+    read -p "Longueur du mot de passe [défaut: ${DEFAULT_LENGTH}]: " length
+    length=${length:-$DEFAULT_LENGTH}
+
+    if ! [[ "$length" =~ ^[1-9][0-9]*$ ]]; then
+        printf '%b\n' "${RED}Erreur : la longueur doit être un entier positif.${RESET}"
+        exit 1
+    fi
+
+    # --- Caractères spéciaux ---
+    printf '\n'
+    printf '%b\n' "${BOLD}Caractères spéciaux par défaut : ${DEFAULT_SPECIAL}${RESET}"
+    read -p "Modifier les caractères spéciaux ? (o/N): " modify
+
+    if [[ "$modify" =~ ^[oO]$ ]]; then
+        read -e -i "$special" -p "Caractères spéciaux (Entrée pour conserver) : " special
+    else
+        special=$DEFAULT_SPECIAL
+    fi
+
+    # --- Construction du charset ---
+    charset="${LOWERCASE}${UPPERCASE}${DIGITS}${special}"
+    tr_charset=$(printf '%s' "$charset" | tr -d '-')
+    if [[ "$charset" == *-* ]]; then
+        tr_charset="${tr_charset}-"
+    fi
+
+    # --- Génération ---
+    # /dev/urandom pour l'aléatoire cryptographiquement sûr
+    password=
+    while [ "${#password}" -lt "$length" ]; do
+        chunk=$(head -c 4096 /dev/urandom | tr -dc "$tr_charset")
+        password="${password}${chunk}"
+    done
+    password=${password:0:$length}
+
+    # --- Affichage ---
+    trap '' INT
+    printf '\n'
+    printf '%b\n' "${CYAN}==========================================${RESET}"
+    printf '%b\n' "${GREEN}${BOLD}         Mot de passe généré :${RESET}"
+    printf '%b\n' "${CYAN}==========================================${RESET}"
+    printf '\n'
+    printf '%b  %s%b\n' "$BOLD" "$password" "$RESET"
+    printf '\n'
+    printf '%b\n' "${CYAN}==========================================${RESET}"
+    printf '\n'
+    if copy_password; then
+        printf '%b\n' "${GREEN}Mot de passe copié dans le presse-papiers.${RESET}"
+    else
+        printf '%b\n' "${ORANGE}Copie automatique indisponible : sélectionnez le mot de passe${RESET}"
+        printf '%b\n' "${ORANGE}puis faites Ctrl+Shift+C (ou Cmd+C sur macOS).${RESET}"
+    fi
+    printf '\n'
+    read -p "Générer un autre mot de passe ? (o/N): " another
+
+    if [[ "$another" =~ ^[oO]$ ]]; then
+        trap - INT
+        continue
+    fi
+    break
+done
 
 # Garder le terminal ouvert quand lancé depuis un raccourci du menu
-trap '' INT
 read -p "Appuyez sur Entrée pour fermer ce terminal..."
