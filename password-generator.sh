@@ -65,11 +65,11 @@ while true; do
         fi
     else
         printf '%b\n' "${BOLD}Longueur par défaut : ${DEFAULT_LENGTH}${RESET}"
-        read -p "Utiliser la longueur par défaut ? (o = oui, Entrée/N = non) : " use_default
-        if [[ "$use_default" =~ ^[oO]$ ]]; then
-            length=$DEFAULT_LENGTH
-        else
+        read -p "Utiliser la longueur par défaut ? (o/Entrée = oui, n = non) : " use_default
+        if [[ "$use_default" =~ ^[nN]$ ]]; then
             read -p "Nouvelle longueur (nombre) : " length
+        else
+            length=$DEFAULT_LENGTH
         fi
     fi
 
@@ -87,8 +87,8 @@ while true; do
         fi
     else
         printf '%b\n' "${BOLD}Caractères spéciaux par défaut : ${DEFAULT_SPECIAL}${RESET}"
-        read -p "Modifier les caractères spéciaux ? (o = oui, Entrée/N = non) : " modify
-        if [[ "$modify" =~ ^[oO]$ ]]; then
+        read -p "Utiliser les caractères spéciaux par défaut ? (o/Entrée = oui, n = non) : " use_default_special
+        if [[ "$use_default_special" =~ ^[nN]$ ]]; then
             read -e -i "$special" -p "Caractères spéciaux (Entrée pour conserver) : " special
         else
             special=$DEFAULT_SPECIAL
