@@ -58,7 +58,7 @@ while true; do
 
     # --- Longueur ---
     if [ "$has_previous" = true ]; then
-        read -p "Utiliser la même longueur (${length}) ? (O/n): " reuse_length
+        read -p "Utiliser la même longueur (${length}) ? (o/Entrée = oui, n = non): " reuse_length
         if [[ "$reuse_length" =~ ^[nN]$ ]]; then
             read -p "Nouvelle longueur [précédente: ${length}]: " new_length
             length=${new_length:-$length}
@@ -76,7 +76,7 @@ while true; do
     # --- Caractères spéciaux ---
     printf '\n'
     if [ "$has_previous" = true ]; then
-        read -p "Utiliser les mêmes caractères spéciaux (${special}) ? (O/n): " reuse_special
+        read -p "Utiliser les mêmes caractères spéciaux (${special}) ? (o/Entrée = oui, n = non): " reuse_special
         if [[ "$reuse_special" =~ ^[nN]$ ]]; then
             read -e -i "$special" -p "Nouveaux caractères spéciaux (Entrée pour conserver) : " special
         fi
@@ -124,7 +124,7 @@ while true; do
         printf '%b\n' "${ORANGE}puis faites Ctrl+Shift+C (ou Cmd+C sur macOS).${RESET}"
     fi
     printf '\n'
-    read -p "Générer un autre mot de passe ? (O/n): " another
+    read -p "Générer un autre mot de passe ? (o/Entrée = oui, n = non): " another
 
     if [[ ! "$another" =~ ^[nN]$ ]]; then
         has_previous=true
