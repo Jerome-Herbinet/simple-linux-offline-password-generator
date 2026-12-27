@@ -58,14 +58,14 @@ while true; do
 
     # --- Longueur ---
     if [ "$has_previous" = true ]; then
-        read -p "Utiliser la même longueur (${length}) ? (o/Entrée = oui, n = non) : " reuse_length
+        read -p "Utiliser la même longueur (${length}) ? (o/Entrée = oui, N = modifier) : " reuse_length
         if [[ "$reuse_length" =~ ^[nN]$ ]]; then
             read -p "Nouvelle longueur [précédente : ${length}] : " new_length
             length=${new_length:-$length}
         fi
     else
         printf '%b\n' "${BOLD}Longueur par défaut : ${DEFAULT_LENGTH}${RESET}"
-        read -p "Utiliser la longueur par défaut ? (o/Entrée = oui, n = non) : " use_default
+        read -p "Utiliser la longueur par défaut ? (o/Entrée = oui, N = modifier) : " use_default
         if [[ "$use_default" =~ ^[nN]$ ]]; then
             read -p "Nouvelle longueur (nombre) : " length
         else
@@ -81,13 +81,13 @@ while true; do
     # --- Caractères spéciaux ---
     printf '\n'
     if [ "$has_previous" = true ]; then
-        read -p "Utiliser les mêmes caractères spéciaux (${special}) ? (o/Entrée = oui, n = non) : " reuse_special
+        read -p "Utiliser les mêmes caractères spéciaux (${special}) ? (o/Entrée = oui, N = modifier) : " reuse_special
         if [[ "$reuse_special" =~ ^[nN]$ ]]; then
             read -e -i "$special" -p "Nouveaux caractères spéciaux (Entrée pour conserver) : " special
         fi
     else
         printf '%b\n' "${BOLD}Caractères spéciaux par défaut : ${DEFAULT_SPECIAL}${RESET}"
-        read -p "Utiliser les caractères spéciaux par défaut ? (o/Entrée = oui, n = non) : " use_default_special
+        read -p "Utiliser les caractères spéciaux par défaut ? (o/Entrée = oui, N = modifier) : " use_default_special
         if [[ "$use_default_special" =~ ^[nN]$ ]]; then
             read -e -i "$special" -p "Caractères spéciaux (Entrée pour conserver) : " special
         else
