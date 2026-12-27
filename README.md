@@ -22,8 +22,8 @@ chmod +x password-generator.sh
 ```
 
 Le script vous demandera :
-1. Longueur par défaut : 16 — `o` pour la conserver, Entrée/`N` pour saisir une nouvelle longueur
-2. Si vous souhaitez modifier les caractères spéciaux (`o` = oui, Entrée/`N` = non) ; le champ est prérempli avec `+/*-=$@!?~#|`, modifiable avant validation
+1. Longueur par défaut : 16 — `o` ou Entrée pour la conserver, `N` pour saisir une nouvelle longueur
+2. Utiliser les caractères spéciaux par défaut ? (`o` ou Entrée = oui, `N` = non) ; si `N`, le champ prérempli avec `+/*-=$@!?~#|` est modifiable avant validation
 3. Si vous souhaitez générer un autre mot de passe (`o` ou Entrée = oui, `n` = non)
 
 Aux générations suivantes, les confirmations **`(o/Entrée = oui, n = non)`** permettent de réutiliser la longueur et les caractères spéciaux du mot de passe précédent. Répondez `n` pour saisir de nouvelles valeurs.
