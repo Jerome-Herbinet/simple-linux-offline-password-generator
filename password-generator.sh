@@ -95,6 +95,12 @@ load_translations() {
         [another]='Generate another password? (y/Enter = yes, N = no): '
         [close_terminal]='Press Enter to close this terminal...'
         [strength_label]='Estimated crack time (Hive Systems): %s'
+        [strength_source]='Source: Hive Systems - 12× RTX 5090, bcrypt cost 10'
+        [scale_label]='Severity scale (▶ = current category):'
+        [scale_instant]='Purple: instant'
+        [scale_red]='Red: less than 2 years'
+        [scale_orange]='Orange: 2 years to less than 5 billion years'
+        [scale_green]='Green: 5 billion years or more'
         [time_instant]='instant'
         [time_minutes]='minutes'
         [time_hours]='hours'
@@ -128,6 +134,12 @@ load_translations() {
             STRINGS[another]='Générer un autre mot de passe ? (o/Entrée = oui, n = non) : '
             STRINGS[close_terminal]='Appuyez sur Entrée pour fermer ce terminal...'
             STRINGS[strength_label]='Temps de piratage estimé (Hive Systems) : %s'
+            STRINGS[strength_source]='Source : Hive Systems - 12× RTX 5090, bcrypt (10)'
+            STRINGS[scale_label]='Échelle de gravité (▶ = catégorie actuelle) :'
+            STRINGS[scale_instant]='Violet : instantané'
+            STRINGS[scale_red]='Rouge : < 2 ans'
+            STRINGS[scale_orange]='Orange : 2 ans à < 5 Md ans'
+            STRINGS[scale_green]='Vert : ≥ 5 Md ans'
             STRINGS[time_instant]='instantané'
             STRINGS[time_minutes]='minutes'
             STRINGS[time_hours]='heures'
@@ -159,6 +171,12 @@ load_translations() {
             STRINGS[another]="Generare un'altra password? (s/Invio = sì, N = no): "
             STRINGS[close_terminal]='Premere Invio per chiudere questo terminale...'
             STRINGS[strength_label]='Tempo di attacco stimato (Hive Systems): %s'
+            STRINGS[strength_source]='Fonte: Hive Systems - 12× RTX 5090, bcrypt (10)'
+            STRINGS[scale_label]='Scala di gravità (▶ = categoria attuale):'
+            STRINGS[scale_instant]='Viola: istantaneo'
+            STRINGS[scale_red]='Rosso: < 2 anni'
+            STRINGS[scale_orange]='Arancione: 2 anni a < 5 Md anni'
+            STRINGS[scale_green]='Verde: ≥ 5 Md anni'
             STRINGS[time_instant]='istantaneo'
             STRINGS[time_minutes]='minuti'
             STRINGS[time_hours]='ore'
@@ -190,6 +208,12 @@ load_translations() {
             STRINGS[another]='Noch ein Passwort generieren? (j/Eingabe = ja, N = nein): '
             STRINGS[close_terminal]='Eingabe drücken, um dieses Terminal zu schließen...'
             STRINGS[strength_label]='Geschätzte Knackzeit (Hive Systems): %s'
+            STRINGS[strength_source]='Quelle: Hive Systems - 12× RTX 5090, bcrypt (10)'
+            STRINGS[scale_label]='Schweregrad-Skala (▶ = aktuelle Kategorie):'
+            STRINGS[scale_instant]='Violett: sofort'
+            STRINGS[scale_red]='Rot: < 2 Jahre'
+            STRINGS[scale_orange]='Orange: 2 Jahre bis < 5 Md Jahre'
+            STRINGS[scale_green]='Grün: ≥ 5 Md Jahre'
             STRINGS[time_instant]='sofort'
             STRINGS[time_minutes]='Minuten'
             STRINGS[time_hours]='Stunden'
@@ -221,6 +245,12 @@ load_translations() {
             STRINGS[another]='¿Generar otra contraseña? (s/Intro = sí, N = no): '
             STRINGS[close_terminal]='Pulse Intro para cerrar esta terminal...'
             STRINGS[strength_label]='Tiempo de descifrado estimado (Hive Systems): %s'
+            STRINGS[strength_source]='Fuente: Hive Systems - 12× RTX 5090, bcrypt (10)'
+            STRINGS[scale_label]='Escala de gravedad (▶ = categoría actual):'
+            STRINGS[scale_instant]='Violeta: instantáneo'
+            STRINGS[scale_red]='Rojo: < 2 años'
+            STRINGS[scale_orange]='Naranja: 2 años a < 5 Md años'
+            STRINGS[scale_green]='Verde: ≥ 5 Md años'
             STRINGS[time_instant]='instantáneo'
             STRINGS[time_minutes]='minutos'
             STRINGS[time_hours]='horas'
@@ -252,6 +282,12 @@ load_translations() {
             STRINGS[another]='Gerar outra senha? (s/Enter = sim, N = não): '
             STRINGS[close_terminal]='Pressione Enter para fechar este terminal...'
             STRINGS[strength_label]='Tempo estimado de quebra (Hive Systems): %s'
+            STRINGS[strength_source]='Fonte: Hive Systems - 12× RTX 5090, bcrypt (10)'
+            STRINGS[scale_label]='Escala de gravidade (▶ = categoria atual):'
+            STRINGS[scale_instant]='Roxo: instantâneo'
+            STRINGS[scale_red]='Vermelho: < 2 anos'
+            STRINGS[scale_orange]='Laranja: 2 anos a < 5 Md anos'
+            STRINGS[scale_green]='Verde: ≥ 5 Md anos'
             STRINGS[time_instant]='instantâneo'
             STRINGS[time_minutes]='minutos'
             STRINGS[time_hours]='horas'
@@ -364,33 +400,59 @@ format_time() {
     printf '%s%s %s' "$prefix" "$number" "$(t "$key")"
 }
 
-time_color() {
+time_category() {
     local entry=$1
     entry=${entry#'> '}
     if [ "$entry" = 'Instantané' ]; then
-        printf '%b' "$PURPLE"
+        printf '%s' cat_instant
         return
     fi
     if [[ "$entry" =~ ^([0-9]+)(Md|Bn|Bd|Tn|k|M)[[:space:]]ans$ ]]; then
         local mantissa=${BASH_REMATCH[1]} suffix=${BASH_REMATCH[2]}
         if [ "$suffix" = 'Bn' ] || [ "$suffix" = 'Bd' ] || [ "$suffix" = 'Tn' ]; then
-            printf '%b' "$GREEN"
+            printf '%s' cat_green
         elif [ "$suffix" = 'Md' ] && [ "$mantissa" -ge 5 ]; then
-            printf '%b' "$GREEN"
+            printf '%s' cat_green
         else
-            printf '%b' "$ORANGE"
+            printf '%s' cat_orange
         fi
         return
     fi
     local number unit
     read -r number unit <<< "$entry"
     if [ "$unit" = 'an' ]; then
-        printf '%b' "$RED"
+        printf '%s' cat_red
     elif [ "$unit" = 'ans' ]; then
-        printf '%b' "$ORANGE"
+        printf '%s' cat_orange
     else
-        printf '%b' "$RED"
+        printf '%s' cat_red
     fi
+}
+
+color_for_category() {
+    case "$1" in
+        cat_instant) printf '%b' "$PURPLE" ;;
+        cat_red) printf '%b' "$RED" ;;
+        cat_orange) printf '%b' "$ORANGE" ;;
+        cat_green) printf '%b' "$GREEN" ;;
+    esac
+}
+
+scale_marker() {
+    if [ "$1" = "$2" ]; then
+        printf '▶'
+    else
+        printf '■'
+    fi
+}
+
+print_scale() {
+    local category=$1
+    printf '%b\n' "${BOLD}$(t scale_label)${RESET}"
+    printf '%b %s %s  ' "$PURPLE" "$(scale_marker "$category" cat_instant)" "$(t scale_instant)"
+    printf '%b %s %s  ' "$RED" "$(scale_marker "$category" cat_red)" "$(t scale_red)"
+    printf '%b %s %s  ' "$ORANGE" "$(scale_marker "$category" cat_orange)" "$(t scale_orange)"
+    printf '%b %s %s\n' "$GREEN" "$(scale_marker "$category" cat_green)" "$(t scale_green)"
 }
 
 generate_password() {
@@ -510,7 +572,8 @@ while true; do
     fi
     time_entry=$(password_time_entry "$length" "$time_column")
     crack_time=$(format_time "$time_entry")
-    crack_color=$(time_color "$time_entry")
+    strength_category=$(time_category "$time_entry")
+    crack_color=$(color_for_category "$strength_category")
 
     trap '' INT
     printf '\n'
@@ -522,6 +585,8 @@ while true; do
     printf '\n'
     printf '%b\n' "${CYAN}==========================================${RESET}"
     printf '%b\n' "${BOLD}${crack_color}$(t strength_label "$crack_time")${RESET}"
+    printf '%b\n' "$(t strength_source)"
+    print_scale "$strength_category"
     printf '\n'
     if copy_password; then
         printf '%b\n' "${GREEN}$(t copied)${RESET}"

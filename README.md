@@ -14,7 +14,7 @@ Simple, fast, and based on the KISS principle.
 - Multilingual interface with automatic locale detection
 - Conditional reset to original defaults with target values shown
 - Diversity guarantee for enabled character classes
-- Estimated crack time based on the Hive Systems table, with matching colors
+- Estimated crack time based on the Hive Systems table, with matching colors and a horizontal severity scale
 - Cryptographically secure randomness from `/dev/urandom`
 - 100% offline
 
@@ -63,6 +63,8 @@ Colors match the table:
 - Red: less than 2 years
 - Orange: 2 years to less than 5 billion years
 - Green: 5 billion years or more
+
+The interface shows the source next to the estimate and a horizontal scale with `▶` marking the current category.
 
 ## Copying the password
 
