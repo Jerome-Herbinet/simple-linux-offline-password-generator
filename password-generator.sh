@@ -50,15 +50,15 @@ load_translations() {
     STRINGS=(
         [title]='Offline password generator'
         [default_length]='Default length: %s'
-        [use_default_length]='Use the default length? (y/Enter = yes, N = modify): '
+        [use_default_length]='Use the default length? (y/Enter = yes, N = modify, R = reset): '
         [new_length]='New length (number): '
-        [reuse_length]='Use the same length (%s)? (y/Enter = yes, N = modify): '
+        [reuse_length]='Use the same length (%s)? (y/Enter = yes, N = modify, R = reset): '
         [new_length_previous]='New length [previous: %s]: '
         [error_length]='Error: password length must be a positive integer.'
         [default_special]='Default special characters: %s'
-        [use_default_special]='Use the default special characters? (y/Enter = yes, N = modify): '
+        [use_default_special]='Use the default special characters? (y/Enter = yes, N = modify, R = reset): '
         [special_field]='Special characters (Enter to keep): '
-        [reuse_special]='Use the same special characters (%s)? (y/Enter = yes, N = modify): '
+        [reuse_special]='Use the same special characters (%s)? (y/Enter = yes, N = modify, R = reset): '
         [new_special]='New special characters (Enter to keep): '
         [generated]='Password generated:'
         [copied]='Password copied to the clipboard.'
@@ -72,15 +72,15 @@ load_translations() {
         fr)
             STRINGS[title]='Générateur de mot de passe hors ligne'
             STRINGS[default_length]='Longueur par défaut : %s'
-            STRINGS[use_default_length]='Utiliser la longueur par défaut ? (o/Entrée = oui, N = modifier) : '
+            STRINGS[use_default_length]='Utiliser la longueur par défaut ? (o/Entrée = oui, N = modifier, R = réinitialiser) : '
             STRINGS[new_length]='Nouvelle longueur (nombre) : '
-            STRINGS[reuse_length]='Utiliser la même longueur (%s) ? (o/Entrée = oui, N = modifier) : '
+            STRINGS[reuse_length]='Utiliser la même longueur (%s) ? (o/Entrée = oui, N = modifier, R = réinitialiser) : '
             STRINGS[new_length_previous]='Nouvelle longueur [précédente : %s] : '
             STRINGS[error_length]='Erreur : la longueur doit être un entier positif.'
             STRINGS[default_special]='Caractères spéciaux par défaut : %s'
-            STRINGS[use_default_special]='Utiliser les caractères spéciaux par défaut ? (o/Entrée = oui, N = modifier) : '
+            STRINGS[use_default_special]='Utiliser les caractères spéciaux par défaut ? (o/Entrée = oui, N = modifier, R = réinitialiser) : '
             STRINGS[special_field]='Caractères spéciaux (Entrée pour conserver) : '
-            STRINGS[reuse_special]='Utiliser les mêmes caractères spéciaux (%s) ? (o/Entrée = oui, N = modifier) : '
+            STRINGS[reuse_special]='Utiliser les mêmes caractères spéciaux (%s) ? (o/Entrée = oui, N = modifier, R = réinitialiser) : '
             STRINGS[new_special]='Nouveaux caractères spéciaux (Entrée pour conserver) : '
             STRINGS[generated]='Mot de passe généré :'
             STRINGS[copied]='Mot de passe copié dans le presse-papiers.'
@@ -92,15 +92,15 @@ load_translations() {
         it)
             STRINGS[title]='Generatore di password offline'
             STRINGS[default_length]='Lunghezza predefinita: %s'
-            STRINGS[use_default_length]='Usare la lunghezza predefinita? (s/Invio = sì, N = modifica): '
+            STRINGS[use_default_length]='Usare la lunghezza predefinita? (s/Invio = sì, N = modifica, R = reset): '
             STRINGS[new_length]='Nuova lunghezza (numero): '
-            STRINGS[reuse_length]='Usare la stessa lunghezza (%s)? (s/Invio = sì, N = modifica): '
+            STRINGS[reuse_length]='Usare la stessa lunghezza (%s)? (s/Invio = sì, N = modifica, R = reset): '
             STRINGS[new_length_previous]='Nuova lunghezza [precedente: %s]: '
             STRINGS[error_length]='Errore: la lunghezza della password deve essere un numero intero positivo.'
             STRINGS[default_special]='Caratteri speciali predefiniti: %s'
-            STRINGS[use_default_special]='Usare i caratteri speciali predefiniti? (s/Invio = sì, N = modifica): '
+            STRINGS[use_default_special]='Usare i caratteri speciali predefiniti? (s/Invio = sì, N = modifica, R = reset): '
             STRINGS[special_field]='Caratteri speciali (Invio per mantenere): '
-            STRINGS[reuse_special]='Usare gli stessi caratteri speciali (%s)? (s/Invio = sì, N = modifica): '
+            STRINGS[reuse_special]='Usare gli stessi caratteri speciali (%s)? (s/Invio = sì, N = modifica, R = reset): '
             STRINGS[new_special]='Nuovi caratteri speciali (Invio per mantenere): '
             STRINGS[generated]='Password generata:'
             STRINGS[copied]='Password copiata negli appunti.'
@@ -112,15 +112,15 @@ load_translations() {
         de)
             STRINGS[title]='Offline-Passwortgenerator'
             STRINGS[default_length]='Standardlänge: %s'
-            STRINGS[use_default_length]='Standardlänge verwenden? (j/Eingabe = ja, N = ändern): '
+            STRINGS[use_default_length]='Standardlänge verwenden? (j/Eingabe = ja, N = ändern, R = zurücksetzen): '
             STRINGS[new_length]='Neue Länge (Zahl): '
-            STRINGS[reuse_length]='Dieselbe Länge verwenden (%s)? (j/Eingabe = ja, N = ändern): '
+            STRINGS[reuse_length]='Dieselbe Länge verwenden (%s)? (j/Eingabe = ja, N = ändern, R = zurücksetzen): '
             STRINGS[new_length_previous]='Neue Länge [bisherige: %s]: '
             STRINGS[error_length]='Fehler: Die Passwortlänge muss eine positive ganze Zahl sein.'
             STRINGS[default_special]='Standard-Sonderzeichen: %s'
-            STRINGS[use_default_special]='Standard-Sonderzeichen verwenden? (j/Eingabe = ja, N = ändern): '
+            STRINGS[use_default_special]='Standard-Sonderzeichen verwenden? (j/Eingabe = ja, N = ändern, R = zurücksetzen): '
             STRINGS[special_field]='Sonderzeichen (Eingabe zum Behalten): '
-            STRINGS[reuse_special]='Dieselben Sonderzeichen verwenden (%s)? (j/Eingabe = ja, N = ändern): '
+            STRINGS[reuse_special]='Dieselben Sonderzeichen verwenden (%s)? (j/Eingabe = ja, N = ändern, R = zurücksetzen): '
             STRINGS[new_special]='Neue Sonderzeichen (Eingabe zum Behalten): '
             STRINGS[generated]='Passwort generiert:'
             STRINGS[copied]='Passwort in die Zwischenablage kopiert.'
@@ -132,15 +132,15 @@ load_translations() {
         es)
             STRINGS[title]='Generador de contraseñas sin conexión'
             STRINGS[default_length]='Longitud predeterminada: %s'
-            STRINGS[use_default_length]='¿Usar la longitud predeterminada? (s/Intro = sí, N = modificar): '
+            STRINGS[use_default_length]='¿Usar la longitud predeterminada? (s/Intro = sí, N = modificar, R = restablecer): '
             STRINGS[new_length]='Nueva longitud (número): '
-            STRINGS[reuse_length]='¿Usar la misma longitud (%s)? (s/Intro = sí, N = modificar): '
+            STRINGS[reuse_length]='¿Usar la misma longitud (%s)? (s/Intro = sí, N = modificar, R = restablecer): '
             STRINGS[new_length_previous]='Nueva longitud [anterior: %s]: '
             STRINGS[error_length]='Error: la longitud de la contraseña debe ser un número entero positivo.'
             STRINGS[default_special]='Caracteres especiales predeterminados: %s'
-            STRINGS[use_default_special]='¿Usar los caracteres especiales predeterminados? (s/Intro = sí, N = modificar): '
+            STRINGS[use_default_special]='¿Usar los caracteres especiales predeterminados? (s/Intro = sí, N = modificar, R = restablecer): '
             STRINGS[special_field]='Caracteres especiales (Intro para mantener): '
-            STRINGS[reuse_special]='¿Usar los mismos caracteres especiales (%s)? (s/Intro = sí, N = modificar): '
+            STRINGS[reuse_special]='¿Usar los mismos caracteres especiales (%s)? (s/Intro = sí, N = modificar, R = restablecer): '
             STRINGS[new_special]='Nuevos caracteres especiales (Intro para mantener): '
             STRINGS[generated]='Contraseña generada:'
             STRINGS[copied]='Contraseña copiada al portapapeles.'
@@ -152,15 +152,15 @@ load_translations() {
         pt)
             STRINGS[title]='Gerador de senhas offline'
             STRINGS[default_length]='Comprimento padrão: %s'
-            STRINGS[use_default_length]='Usar o comprimento padrão? (s/Enter = sim, N = modificar): '
+            STRINGS[use_default_length]='Usar o comprimento padrão? (s/Enter = sim, N = modificar, R = redefinir): '
             STRINGS[new_length]='Novo comprimento (número): '
-            STRINGS[reuse_length]='Usar o mesmo comprimento (%s)? (s/Enter = sim, N = modificar): '
+            STRINGS[reuse_length]='Usar o mesmo comprimento (%s)? (s/Enter = sim, N = modificar, R = redefinir): '
             STRINGS[new_length_previous]='Novo comprimento [anterior: %s]: '
             STRINGS[error_length]='Erro: o comprimento da senha deve ser um número inteiro positivo.'
             STRINGS[default_special]='Caracteres especiais padrão: %s'
-            STRINGS[use_default_special]='Usar os caracteres especiais padrão? (s/Enter = sim, N = modificar): '
+            STRINGS[use_default_special]='Usar os caracteres especiais padrão? (s/Enter = sim, N = modificar, R = redefinir): '
             STRINGS[special_field]='Caracteres especiais (Enter para manter): '
-            STRINGS[reuse_special]='Usar os mesmos caracteres especiais (%s)? (s/Enter = sim, N = modificar): '
+            STRINGS[reuse_special]='Usar os mesmos caracteres especiais (%s)? (s/Enter = sim, N = modificar, R = redefinir): '
             STRINGS[new_special]='Novos caracteres especiais (Enter para manter): '
             STRINGS[generated]='Senha gerada:'
             STRINGS[copied]='Senha copiada para a área de transferência.'
@@ -212,14 +212,18 @@ while true; do
 
     if [ "$has_previous" = true ]; then
         read -p "$(t reuse_length "$length")" reuse_length
-        if [[ "$reuse_length" =~ ^[nN]$ ]]; then
+        if [[ "$reuse_length" =~ ^[rR]$ ]]; then
+            length=$DEFAULT_LENGTH
+        elif [[ "$reuse_length" =~ ^[nN]$ ]]; then
             read -p "$(t new_length_previous "$length")" new_length
             length=${new_length:-$length}
         fi
     else
         printf '%b\n' "${BOLD}$(t default_length "$DEFAULT_LENGTH")${RESET}"
         read -p "$(t use_default_length)" use_default
-        if [[ "$use_default" =~ ^[nN]$ ]]; then
+        if [[ "$use_default" =~ ^[rR]$ ]]; then
+            length=$DEFAULT_LENGTH
+        elif [[ "$use_default" =~ ^[nN]$ ]]; then
             read -p "$(t new_length)" length
         else
             length=$DEFAULT_LENGTH
@@ -234,13 +238,17 @@ while true; do
     printf '\n'
     if [ "$has_previous" = true ]; then
         read -p "$(t reuse_special "$special")" reuse_special
-        if [[ "$reuse_special" =~ ^[nN]$ ]]; then
+        if [[ "$reuse_special" =~ ^[rR]$ ]]; then
+            special=$DEFAULT_SPECIAL
+        elif [[ "$reuse_special" =~ ^[nN]$ ]]; then
             read -e -i "$special" -p "$(t new_special)" special
         fi
     else
         printf '%b\n' "${BOLD}$(t default_special "$DEFAULT_SPECIAL")${RESET}"
         read -p "$(t use_default_special)" use_default_special
-        if [[ "$use_default_special" =~ ^[nN]$ ]]; then
+        if [[ "$use_default_special" =~ ^[rR]$ ]]; then
+            special=$DEFAULT_SPECIAL
+        elif [[ "$use_default_special" =~ ^[nN]$ ]]; then
             read -e -i "$special" -p "$(t special_field)" special
         else
             special=$DEFAULT_SPECIAL

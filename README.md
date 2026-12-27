@@ -46,6 +46,8 @@ The script asks:
 
 On subsequent generations, the script asks whether to reuse the previous length and special characters. Enter accepts the reuse; `N` opens modification of the value.
 
+For length and special-character questions, `R` restores the original program defaults: 16 characters and `+/*-=$@!?~#|`.
+
 ## Copying the password
 
 The script copies the password automatically when a clipboard tool is available:
