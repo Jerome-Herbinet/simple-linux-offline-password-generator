@@ -1,4 +1,4 @@
-# simple-offline-password-generator
+# Simple GNU/Linux offline password generator
 
 Offline password generator for Linux, written in Bash.
 Simple, fast, and based on the KISS principle.
