@@ -10,6 +10,7 @@ Simple, rapide, et respecte la méthode KISS.
 - Caractères spéciaux configurables avec champ prérempli (défaut : `+/*-=$@!?~#|`)
 - Couleurs sobres et messages de statut
 - Génération d'un autre mot de passe à la demande
+- Réutilisation rapide de la longueur et des caractères spéciaux aux générations suivantes
 - Aléa cryptographiquement sûr (`/dev/urandom`)
 - 100 % hors ligne
 
@@ -24,6 +25,8 @@ Le script vous demandera :
 1. La longueur du mot de passe (Entrée pour 16 caractères)
 2. Si vous souhaitez modifier les caractères spéciaux ; le champ est prérempli avec `+/*-=$@!?~#|`, modifiable avant validation
 3. Si vous souhaitez générer un autre mot de passe
+
+Aux générations suivantes, deux confirmations `(O/n)` permettent de réutiliser la longueur et les caractères spéciaux du mot de passe précédent. **Entrée vaut oui** ; répondez `n` pour saisir de nouvelles valeurs.
 
 ## Copier le mot de passe
 
