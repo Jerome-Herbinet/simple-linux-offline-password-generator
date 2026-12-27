@@ -18,6 +18,14 @@ Simple, fast, and based on the KISS principle.
 - Cryptographically secure randomness from `/dev/urandom`
 - 100% offline
 
+## Screenshots
+
+| Screenshot 1 | Screenshot 2 |
+| --- | --- |
+| <img width="1294" height="714" alt="Screenshot from 2026-12-27 21-24-21" src="https://github.com/user-attachments/assets/16c33a45-f9d5-49ce-93e7-9fc607d4f7ee" /> | <img width="1294" height="714" alt="Screenshot from 2026-12-27 21-24-47" src="https://github.com/user-attachments/assets/2bb7a405-f7a1-43a5-97fb-d15c57774d2b" /> |
+
+
+
 ## Languages
 
 The interface defaults to English and detects the system locale through `LANGUAGE`, `LC_ALL`, `LC_MESSAGES`, or `LANG`.
