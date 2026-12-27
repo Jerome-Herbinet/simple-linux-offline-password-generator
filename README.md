@@ -5,9 +5,11 @@ Simple, rapide, et respecte la méthode KISS.
 
 ## Fonctionnalités
 
-- Longueur configurable (50 caractères par défaut)
+- Longueur configurable (16 caractères par défaut)
 - Alphabet complet : minuscules, majuscules, chiffres (0-9)
-- Caractères spéciaux configurables (défaut : `+/*-=$@!?~#|`)
+- Caractères spéciaux configurables avec champ prérempli (défaut : `+/*-=$@!?~#|`)
+- Couleurs sobres et messages de statut
+- Génération d'un autre mot de passe à la demande
 - Aléa cryptographiquement sûr (`/dev/urandom`)
 - 100 % hors ligne
 
@@ -19,8 +21,9 @@ chmod +x password-generator.sh
 ```
 
 Le script vous demandera :
-1. La longueur du mot de passe (Entrée pour 50 caractères)
-2. Si vous souhaitez modifier les caractères spéciaux (défaut : `+/*-=$@!?~#|`)
+1. La longueur du mot de passe (Entrée pour 16 caractères)
+2. Si vous souhaitez modifier les caractères spéciaux ; le champ est prérempli avec `+/*-=$@!?~#|`, modifiable avant validation
+3. Si vous souhaitez générer un autre mot de passe
 
 ## Copier le mot de passe
 
