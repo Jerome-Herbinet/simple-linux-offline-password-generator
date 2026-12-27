@@ -124,9 +124,9 @@ while true; do
         printf '%b\n' "${ORANGE}puis faites Ctrl+Shift+C (ou Cmd+C sur macOS).${RESET}"
     fi
     printf '\n'
-    read -p "Générer un autre mot de passe ? (o/N): " another
+    read -p "Générer un autre mot de passe ? (O/n): " another
 
-    if [[ "$another" =~ ^[oO]$ ]]; then
+    if [[ ! "$another" =~ ^[nN]$ ]]; then
         has_previous=true
         trap - INT
         continue
