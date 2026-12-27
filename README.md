@@ -56,7 +56,7 @@ For length and special-character questions, `R` is offered only when the current
 
 The diversity guarantee includes lowercase, uppercase, digits, and symbols when enabled, provided the length is long enough; otherwise, it is skipped.
 
-The crack-time indicator uses the Hive Systems table (12× RTX 5090, bcrypt cost 10). Large values use scientific notation, for example `94 × 10^15 years`. Lengths above 18 use the row-18 estimate prefixed by `>`.
+The crack-time indicator uses the Hive Systems table (12× RTX 5090, bcrypt cost 10). Large values use scientific notation, for example `94 × 10¹⁵ years`. Lengths above 18 use the row-18 estimate prefixed by `>`.
 
 Colors match the table:
 - Purple: instantaneous
