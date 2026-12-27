@@ -373,14 +373,14 @@ format_time() {
     if [[ "$entry" =~ ^([0-9]+)(Md|Bn|Bd|Tn|k|M)[[:space:]]ans$ ]]; then
         local mantissa=${BASH_REMATCH[1]} suffix=${BASH_REMATCH[2]} exponent
         case "$suffix" in
-            k) exponent=3 ;;
-            M) exponent=6 ;;
-            Md) exponent=9 ;;
-            Bn) exponent=12 ;;
-            Bd) exponent=15 ;;
-            Tn) exponent=18 ;;
+            k) exponent='³' ;;
+            M) exponent='⁶' ;;
+            Md) exponent='⁹' ;;
+            Bn) exponent='¹²' ;;
+            Bd) exponent='¹⁵' ;;
+            Tn) exponent='¹⁸' ;;
         esac
-        printf '%s%s × 10^%s %s' "$prefix" "$mantissa" "$exponent" "$(t time_years)"
+        printf '%s%s × 10%s %s' "$prefix" "$mantissa" "$exponent" "$(t time_years)"
         return
     fi
     local number unit key
