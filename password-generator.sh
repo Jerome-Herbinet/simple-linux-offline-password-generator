@@ -46,6 +46,7 @@ copy_password() {
 }
 
 special=$DEFAULT_SPECIAL
+has_previous=false
 
 while true; do
     # --- Interface ---
@@ -56,8 +57,16 @@ while true; do
     printf '\n'
 
     # --- Longueur ---
-    read -p "Longueur du mot de passe [défaut: ${DEFAULT_LENGTH}]: " length
-    length=${length:-$DEFAULT_LENGTH}
+    if [ "$has_previous" = true ]; then
+        read -p "Utiliser la même longueur (${length}) ? (O/n): " reuse_length
+        if [[ "$reuse_length" =~ ^[nN]$ ]]; then
+            read -p "Nouvelle longueur [précédente: ${length}]: " new_length
+            length=${new_length:-$length}
+        fi
+    else
+        read -p "Longueur du mot de passe [défaut: ${DEFAULT_LENGTH}]: " length
+        length=${length:-$DEFAULT_LENGTH}
+    fi
 
     if ! [[ "$length" =~ ^[1-9][0-9]*$ ]]; then
         printf '%b\n' "${RED}Erreur : la longueur doit être un entier positif.${RESET}"
@@ -66,13 +75,19 @@ while true; do
 
     # --- Caractères spéciaux ---
     printf '\n'
-    printf '%b\n' "${BOLD}Caractères spéciaux par défaut : ${DEFAULT_SPECIAL}${RESET}"
-    read -p "Modifier les caractères spéciaux ? (o/N): " modify
-
-    if [[ "$modify" =~ ^[oO]$ ]]; then
-        read -e -i "$special" -p "Caractères spéciaux (Entrée pour conserver) : " special
+    if [ "$has_previous" = true ]; then
+        read -p "Utiliser les mêmes caractères spéciaux (${special}) ? (O/n): " reuse_special
+        if [[ "$reuse_special" =~ ^[nN]$ ]]; then
+            read -e -i "$special" -p "Nouveaux caractères spéciaux (Entrée pour conserver) : " special
+        fi
     else
-        special=$DEFAULT_SPECIAL
+        printf '%b\n' "${BOLD}Caractères spéciaux par défaut : ${DEFAULT_SPECIAL}${RESET}"
+        read -p "Modifier les caractères spéciaux ? (o/N): " modify
+        if [[ "$modify" =~ ^[oO]$ ]]; then
+            read -e -i "$special" -p "Caractères spéciaux (Entrée pour conserver) : " special
+        else
+            special=$DEFAULT_SPECIAL
+        fi
     fi
 
     # --- Construction du charset ---
@@ -112,6 +127,7 @@ while true; do
     read -p "Générer un autre mot de passe ? (o/N): " another
 
     if [[ "$another" =~ ^[oO]$ ]]; then
+        has_previous=true
         trap - INT
         continue
     fi
