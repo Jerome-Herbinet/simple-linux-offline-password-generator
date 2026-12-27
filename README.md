@@ -13,6 +13,8 @@ Simple, fast, and based on the KISS principle.
 - Generate another password and reuse previous settings
 - Multilingual interface with automatic locale detection
 - Conditional reset to original defaults with target values shown
+- Diversity guarantee for enabled character classes
+- Estimated crack time based on the Hive Systems table, with matching colors and a horizontal severity scale
 - Cryptographically secure randomness from `/dev/urandom`
 - 100% offline
 
@@ -49,6 +51,20 @@ The script asks:
 On subsequent generations, the script asks whether to reuse the previous length and special characters. Enter accepts the reuse; `N` opens modification of the value.
 
 For length and special-character questions, `R` is offered only when the current value differs from the original default. The reset label shows the target value (for example, `16` for length); reset restores the original program defaults: 16 characters and `+/*-=$@!?~#|`.
+
+## Robustness estimate
+
+The diversity guarantee includes lowercase, uppercase, digits, and symbols when enabled, provided the length is long enough; otherwise, it is skipped.
+
+The crack-time indicator uses the Hive Systems table (12× RTX 5090, bcrypt cost 10). Large values use scientific notation, for example `94 × 10^15 years`. Lengths above 18 use the row-18 estimate prefixed by `>`.
+
+Colors match the table:
+- Purple: instantaneous
+- Red: less than 2 years
+- Orange: 2 years to less than 5 billion years
+- Green: 5 billion years or more
+
+The interface shows the source next to the estimate and a horizontal scale with `▶` marking the current category.
 
 ## Copying the password
 
